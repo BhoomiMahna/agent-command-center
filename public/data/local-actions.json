@@ -1,0 +1,33 @@
+{
+  "actions": [
+    {
+      "id": "action-demo-sync",
+      "label": "Sync demo state",
+      "group": "Demo actions",
+      "description": "Refresh the local demo ledger without scanning external folders.",
+      "actionType": "sync_state",
+      "payload": {},
+      "riskLevel": "low"
+    },
+    {
+      "id": "action-demo-draft",
+      "label": "Open sample draft",
+      "group": "Demo actions",
+      "description": "Preview a fictional markdown draft from examples/sample-data.",
+      "actionType": "read_local_file",
+      "payload": {
+        "path": "examples/sample-data/drafts/sample-draft-001.md"
+      },
+      "riskLevel": "low"
+    },
+    {
+      "id": "action-demo-approval",
+      "label": "Review pending approval",
+      "group": "Demo actions",
+      "description": "Jump to the first approval item.",
+      "actionType": "focus_approval",
+      "payload": {},
+      "riskLevel": "low"
+    }
+  ]
+}

@@ -1,0 +1,417 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --canvas: 36 70% 88%;
+    --background: 42 54% 97%;
+    --foreground: 30 24% 18%;
+    --card: 42 62% 98%;
+    --card-foreground: 28 26% 18%;
+    --warm-card: 42 43% 94%;
+    --primary: 23 84% 55%;
+    --primary-foreground: 42 38% 96%;
+    --secondary: 31 70% 86%;
+    --secondary-foreground: 28 26% 20%;
+    --muted: 38 22% 88%;
+    --muted-foreground: 30 15% 43%;
+    --accent: 42 33% 88%;
+    --accent-foreground: 28 26% 20%;
+    --destructive: 8 54% 43%;
+    --destructive-foreground: 40 38% 96%;
+    --border: 31 42% 76%;
+    --input: 31 42% 76%;
+    --ring: 24 72% 48%;
+    --radius: 1rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family:
+      "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", Inter, ui-sans-serif,
+      system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    letter-spacing: 0;
+  }
+
+  button,
+  input {
+    letter-spacing: 0;
+  }
+}
+
+@layer components {
+  .command-shell {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background-color: #fff7e8;
+    background-image:
+      radial-gradient(ellipse 46% 62% at -8% 58%, rgba(22, 142, 214, 0.9) 0%, rgba(42, 169, 232, 0.75) 32%, rgba(141, 218, 246, 0.42) 54%, rgba(141, 218, 246, 0) 78%),
+      radial-gradient(ellipse 48% 54% at 100% 0%, rgba(255, 138, 48, 0.9) 0%, rgba(255, 210, 122, 0.62) 38%, rgba(255, 230, 184, 0.18) 66%, rgba(255, 230, 184, 0) 82%),
+      radial-gradient(ellipse 38% 28% at 86% 88%, rgba(255, 210, 122, 0.58) 0%, rgba(255, 230, 184, 0.3) 48%, rgba(255, 230, 184, 0) 76%),
+      radial-gradient(ellipse 32% 28% at 42% 46%, rgba(255, 252, 242, 0.68) 0%, rgba(255, 241, 212, 0.32) 58%, rgba(255, 241, 212, 0) 80%),
+      linear-gradient(128deg, #fff7e8 0%, #fff1d4 42%, #e1f6ff 100%);
+    background-size: auto;
+  }
+
+  .command-shell::before,
+  .command-shell::after {
+    content: "";
+    position: fixed;
+    inset: -9vh -7vw;
+    z-index: 0;
+    pointer-events: none;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 118% 118%;
+  }
+
+  .command-shell::before {
+    opacity: 1;
+    filter: saturate(1.08);
+    background-image: url("data:image/svg+xml,%3Csvg width='1600' height='900' viewBox='0 0 1600 900' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3ClinearGradient id='mainWaveGradient' x1='0%25' y1='60%25' x2='100%25' y2='30%25'%3E%3Cstop offset='0%25' stop-color='%23168ED6' stop-opacity='.95'/%3E%3Cstop offset='18%25' stop-color='%232AA9E8' stop-opacity='.9'/%3E%3Cstop offset='36%25' stop-color='%238DDAF6' stop-opacity='.68'/%3E%3Cstop offset='52%25' stop-color='%23FFFCF2' stop-opacity='.8'/%3E%3Cstop offset='70%25' stop-color='%23FFD27A' stop-opacity='.78'/%3E%3Cstop offset='100%25' stop-color='%23FF8A30' stop-opacity='.82'/%3E%3C/linearGradient%3E%3Cfilter id='softBlur'%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M-170 540 C85 190 330 760 585 462 C790 225 1010 350 1220 188 C1390 58 1535 105 1700 250 L1700 760 C1455 970 1240 655 1015 800 C760 965 638 650 430 805 C175 995 10 810 -170 920 Z' fill='url(%23mainWaveGradient)' filter='url(%23softBlur)'/%3E%3Cpath d='M-170 640 C70 520 214 668 405 596 C650 505 730 688 975 574 C1190 474 1365 552 1700 330 L1700 965 L-170 965 Z' fill='%232AA9E8' opacity='.36' filter='url(%23softBlur)'/%3E%3Cpath d='M760 -160 C940 -5 1088 88 1288 24 C1455 -30 1570 44 1700 130 L1700 362 C1500 250 1342 304 1165 365 C972 432 850 258 680 350 Z' fill='%23FFD27A' opacity='.42' filter='url(%23softBlur)'/%3E%3C/svg%3E");
+  }
+
+  .command-shell::after {
+    opacity: 0.96;
+    filter: blur(2px);
+    background-image: url("data:image/svg+xml,%3Csvg width='1600' height='900' viewBox='0 0 1600 900' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cfilter id='foamBlur'%3E%3CfeGaussianBlur stdDeviation='30'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M-130 430 C145 205 350 620 595 422 C808 250 955 394 1215 230 C1375 130 1515 190 1700 306 L1700 498 C1460 432 1288 592 1072 516 C842 435 718 650 480 535 C260 430 92 570 -130 654 Z' fill='%23FFFCF2' opacity='.8' filter='url(%23foamBlur)'/%3E%3Cpath d='M-130 330 C108 112 330 442 570 298 C790 165 963 278 1198 142 C1390 32 1540 86 1705 210 L1705 344 C1494 260 1328 312 1118 390 C895 472 782 300 560 452 C326 614 104 410 -130 558 Z' fill='%23FFF1D4' opacity='.34' filter='url(%23foamBlur)'/%3E%3C/svg%3E");
+  }
+
+  .command-shell > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .side-trigger {
+    @apply fixed left-6 top-6 z-20 flex h-10 w-10 items-center justify-center rounded-2xl border bg-card text-stone-800 shadow-soft transition-colors hover:bg-orange-50;
+    border-color: rgba(180, 105, 39, 0.3);
+  }
+
+  .hero-card,
+  .quote-card {
+    @apply border shadow-soft;
+    height: 178px;
+    min-height: 178px;
+    position: relative;
+    overflow: hidden;
+    border-color: rgba(228, 140, 57, 0.34);
+    border-radius: 28px !important;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.97), rgba(255, 253, 246, 0.94)),
+      hsl(var(--card));
+    box-shadow:
+      inset 0 0 0 2px rgba(255, 255, 255, 0.88),
+      inset 0 4px 0 rgba(255, 255, 255, 0.82),
+      0 2px 0 rgba(255, 255, 255, 0.6),
+      0 18px 42px rgba(135, 82, 36, 0.14);
+  }
+
+  .hero-card::before,
+  .quote-card::before,
+  .work-surface::before,
+  .command-bar::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border-radius: inherit;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    pointer-events: none;
+  }
+
+  .hero-card > div {
+    height: 100%;
+    padding: 28px 34px !important;
+  }
+
+  .hero-card > div > div {
+    height: 100%;
+    align-items: center !important;
+    gap: 28px !important;
+  }
+
+  .quote-card > div:first-child {
+    padding: 24px 30px 6px !important;
+  }
+
+  .quote-card > div:last-child {
+    padding: 0 30px 20px !important;
+  }
+
+  .quote-card::before {
+    position: absolute;
+    left: auto;
+    right: 28px;
+    top: -26px;
+    bottom: auto;
+    width: 118px;
+    height: 118px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(116, 177, 219, 0.5);
+    box-shadow:
+      0 0 0 22px rgba(255, 255, 255, 0),
+      0 0 0 23.5px rgba(116, 177, 219, 0.28),
+      0 0 0 46px rgba(255, 255, 255, 0),
+      0 0 0 47.5px rgba(116, 177, 219, 0.2);
+    pointer-events: none;
+  }
+
+  .quote-card::after {
+    content: "";
+    position: absolute;
+    right: 58px;
+    bottom: 28px;
+    width: 120px;
+    height: 38px;
+    background-image:
+      url("data:image/svg+xml,%3Csvg width='140' height='42' viewBox='0 0 140 42' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2378b7df' stroke-width='2'%3E%3Cpath d='M0 14 C 30 10 52 18 74 14 S 110 8 140 14'/%3E%3Cpath d='M0 24 C 30 20 52 28 74 24 S 110 18 140 24'/%3E%3Cpath d='M0 34 C 30 30 52 38 74 34 S 110 28 140 34'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: contain;
+  }
+
+  .logo-mark {
+    @apply flex shrink-0 items-center justify-center overflow-hidden rounded-full border bg-[#fff6df] shadow-sm;
+    height: 106px;
+    width: 106px;
+    border-color: rgba(215, 117, 35, 0.46);
+    box-shadow:
+      inset 0 0 0 2px rgba(255, 255, 255, 0.9),
+      0 0 0 1px rgba(255, 236, 205, 0.88),
+      0 12px 22px rgba(126, 82, 35, 0.08);
+  }
+
+  .logo-letter {
+    @apply text-xl font-bold text-orange-700;
+    letter-spacing: 0;
+  }
+
+  .brand-title {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+    @apply font-bold text-stone-950;
+    font-size: 1.75rem !important;
+    line-height: 1.18;
+    letter-spacing: 0;
+  }
+
+  .brand-subtitle {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+    @apply font-normal text-stone-700;
+    margin-top: 18px !important;
+    font-size: 1rem !important;
+    line-height: 1.4;
+    letter-spacing: 0;
+  }
+
+  .brand-title + p {
+    margin-top: 16px !important;
+    font-size: 1.05rem !important;
+    line-height: 1.35;
+    color: rgb(68 64 60);
+    letter-spacing: 0;
+  }
+
+  .section-title {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+    @apply font-bold text-stone-950;
+    position: relative;
+    display: inline-block;
+    font-size: 1.36rem !important;
+    line-height: 1.18;
+    letter-spacing: 0;
+    text-decoration: none;
+  }
+
+  .section-title::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    width: 78px;
+    height: 4px;
+    border-radius: 999px;
+    background: #e66f22;
+  }
+
+  .quote-text {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+    @apply text-stone-800;
+    margin-top: 19px;
+    max-width: 96%;
+    font-size: 1rem !important;
+    line-height: 1.78;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  .status-pill {
+    @apply inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border bg-card/80 text-stone-700 shadow-none transition-colors hover:bg-white;
+    border-color: rgba(196, 132, 72, 0.24);
+  }
+
+  .status-dot {
+    @apply h-2 w-2 shrink-0 rounded-full bg-emerald-600 shadow-[0_0_0_3px_rgba(5,150,105,0.12)];
+  }
+
+  .control-icon-button {
+    @apply h-10 w-10 rounded-xl bg-card shadow-none;
+    border-color: rgba(196, 132, 72, 0.3);
+  }
+
+  .work-surface {
+    @apply rounded-3xl border p-4 shadow-soft;
+    position: relative;
+    overflow: hidden;
+    border-color: rgba(228, 140, 57, 0.34);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(255, 253, 246, 0.92)),
+      hsl(var(--background));
+    box-shadow:
+      inset 0 0 0 2px rgba(255, 255, 255, 0.82),
+      inset 0 4px 0 rgba(255, 255, 255, 0.72),
+      0 18px 46px rgba(135, 82, 36, 0.13);
+  }
+
+  .work-ornament {
+    @apply mt-4 grid min-h-[9.25rem] grid-cols-[1fr_1.8fr_1fr] items-center gap-4 rounded-2xl border bg-white/35 p-5 text-xs text-stone-600;
+    border-color: rgba(116, 177, 219, 0.34);
+    background-image:
+      linear-gradient(rgba(116, 177, 219, 0.22) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(116, 177, 219, 0.2) 1px, transparent 1px),
+      url("data:image/svg+xml,%3Csvg width='900' height='120' viewBox='0 0 900 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23b7d9ee' stroke-width='2' opacity='.38'%3E%3Cpath d='M40 96 C 145 58 240 116 350 82 S 520 46 700 78 S 820 86 910 56'/%3E%3Cpath d='M40 112 C 145 74 240 132 350 98 S 520 62 700 94 S 820 102 910 72'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 18px 18px, 18px 18px, 100% 100%;
+  }
+
+  .mainline-copy {
+    @apply flex items-center gap-4;
+  }
+
+  .mainline-copy h3,
+  .mainline-stats h3 {
+    @apply mb-2 text-base font-semibold text-stone-900;
+  }
+
+  .mainline-copy p,
+  .mainline-stats p {
+    @apply leading-5;
+  }
+
+  .mainline-ring {
+    @apply h-7 w-7 shrink-0 rounded-full border-2;
+    border-color: #df6f25;
+    box-shadow: inset 0 0 0 5px rgba(223, 111, 37, 0.12), 0 0 0 8px rgba(223, 111, 37, 0.08);
+  }
+
+  .mainline-wave {
+    @apply relative h-28 min-w-0;
+  }
+
+  .mainline-wave::before {
+    content: "";
+    position: absolute;
+    inset: 34px 0 0;
+    background-image:
+      url("data:image/svg+xml,%3Csvg width='520' height='64' viewBox='0 0 520 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23b7d9ee' stroke-width='2' opacity='.28'%3E%3Cpath d='M0 42 C 120 10 220 70 330 34 S 440 20 520 46'/%3E%3Cpath d='M0 56 C 120 24 220 84 330 48 S 440 34 520 60'/%3E%3C/g%3E%3C/svg%3E");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    pointer-events: none;
+  }
+
+  .progress-svg {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .progress-base,
+  .progress-track {
+    fill: none;
+    stroke-linecap: round;
+  }
+
+  .progress-base {
+    stroke: rgba(113, 169, 214, 0.22);
+    stroke-width: 7;
+  }
+
+  .progress-track {
+    stroke: #6aa9d6;
+    stroke-width: 2.5;
+  }
+
+  .progress-dot {
+    fill: #d7e8f4;
+    stroke: #fff9ef;
+    stroke-width: 3;
+  }
+
+  .progress-dot.is-active {
+    fill: #e87325;
+  }
+
+  .progress-dot.is-terminal {
+    fill: #c43d2b;
+    filter: drop-shadow(0 0 7px rgba(196, 61, 43, 0.34));
+  }
+
+  .progress-dot.is-failed {
+    fill: #a33b2e;
+  }
+
+  .progress-reader {
+    @apply absolute top-1 z-10 -translate-x-1/2 rounded-full border bg-white/90 px-2 py-0.5 text-[11px] font-semibold text-stone-800 shadow-sm;
+    border-color: rgba(106, 169, 214, 0.35);
+  }
+
+  .progress-copy {
+    @apply absolute bottom-0 left-1/2 z-10 grid w-[86%] -translate-x-1/2 gap-1 text-center;
+  }
+
+  .progress-copy strong {
+    @apply truncate text-sm font-semibold text-stone-900;
+  }
+
+  .progress-copy span {
+    @apply line-clamp-1 text-xs text-stone-600;
+  }
+
+  .mainline-stats {
+    @apply justify-self-center;
+  }
+
+  .mainline-stats p {
+    @apply grid grid-cols-[4.5rem_1.5rem] gap-2;
+  }
+
+  .mainline-stats strong {
+    @apply font-semibold text-stone-900;
+  }
+
+  .command-bar {
+    @apply rounded-2xl border p-3 shadow-soft backdrop-blur;
+    position: relative;
+    overflow: visible;
+    border-color: rgba(228, 140, 57, 0.34);
+    background: rgba(255, 253, 246, 0.96);
+    box-shadow:
+      inset 0 0 0 2px rgba(255, 255, 255, 0.82),
+      0 16px 36px rgba(135, 82, 36, 0.13);
+  }
+
+  .mention-option {
+    @apply flex w-full flex-col items-start gap-1 rounded-md px-3 py-2 text-left text-sm text-stone-800 transition-colors hover:bg-orange-50;
+  }
+
+  .item-row {
+    @apply flex min-h-16 w-full items-center rounded-2xl border bg-card/90 px-5 py-3 text-sm shadow-none transition-colors hover:bg-orange-50/30;
+    border-color: rgba(224, 143, 78, 0.28);
+  }
+}

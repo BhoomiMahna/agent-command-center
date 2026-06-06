@@ -1,0 +1,54 @@
+{
+  "capabilities": [
+    {
+      "id": "manual",
+      "name": "Manual Demo",
+      "role": "Human-reviewed task registration",
+      "visibility": "shortcut",
+      "status": "available",
+      "homeModule": true,
+      "routes": ["task intake", "approval", "receipt"],
+      "confirmationPolicy": "Always require manual approval."
+    },
+    {
+      "id": "gpt",
+      "name": "GPT Link Demo",
+      "role": "External chat shortcut",
+      "visibility": "shortcut",
+      "status": "available",
+      "homeModule": false,
+      "routes": ["copy prompt", "open chat link"],
+      "confirmationPolicy": "Only opens a browser tab; no automatic request is sent."
+    },
+    {
+      "id": "codex",
+      "name": "Codex Demo",
+      "role": "Disabled execution placeholder",
+      "visibility": "underlying",
+      "status": "idle",
+      "homeModule": false,
+      "routes": ["task card", "manual queue"],
+      "confirmationPolicy": "Real execution is disabled in the public demo."
+    },
+    {
+      "id": "openclaw",
+      "name": "OpenClaw Demo",
+      "role": "Disabled planner placeholder",
+      "visibility": "underlying",
+      "status": "idle",
+      "homeModule": false,
+      "routes": ["planning placeholder"],
+      "confirmationPolicy": "Real planning integration is disabled in the public demo."
+    },
+    {
+      "id": "qclaw",
+      "name": "QClaw Demo",
+      "role": "Disabled ledger placeholder",
+      "visibility": "underlying",
+      "status": "idle",
+      "homeModule": false,
+      "routes": ["ledger placeholder"],
+      "confirmationPolicy": "Real ledger integration is disabled in the public demo."
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-01-15T09:30:00.000Z",
+  "strategyReminder": "Demo mode: register the task, review the plan, approve manually, then record the result.",
+  "abilityStatus": "Demo mode | real execution off | sample data only",
+  "today": [
+    {
+      "id": "today-demo-001",
+      "title": "Review launch checklist",
+      "source": "Manual",
+      "status": "plan_pending",
+      "riskLevel": "low",
+      "summary": "Confirm the example release checklist before the demo task enters the queue.",
+      "taskId": "task-demo-001",
+      "planId": "plan-demo-001",
+      "priority": "High",
+      "sourceFile": "examples/sample-data/drafts/sample-draft-001.md",
+      "workLane": "manual"
+    },
+    {
+      "id": "today-demo-002",
+      "title": "Summarize demo meeting notes",
+      "source": "GPT Link Demo",
+      "status": "draft",
+      "riskLevel": "low",
+      "summary": "Turn sample meeting notes into a short receipt-style summary.",
+      "taskId": "task-demo-002",
+      "planId": "plan-demo-002",
+      "priority": "Normal",
+      "workLane": "manual"
+    },
+    {
+      "id": "today-demo-003",
+      "title": "Check local ledger entries",
+      "source": "Demo",
+      "status": "validation_pending",
+      "riskLevel": "medium",
+      "summary": "Verify that sample logs and receipts are easy to inspect from the sidebar.",
+      "taskId": "task-demo-003",
+      "planId": "plan-demo-003",
+      "priority": "Normal",
+      "workLane": "manual"
+    }
+  ],
+  "workspaceItems": [
+    {
+      "id": "workspace-demo-001",
+      "title": "Prepare product brief outline",
+      "source": "Demo backlog",
+      "status": "draft",
+      "riskLevel": "low",
+      "summary": "A fictional backlog item used to demonstrate pinning work into the home screen.",
+      "taskId": "task-demo-004",
+      "priority": "Later",
+      "sourceFile": "examples/sample-data/drafts/sample-draft-001.md",
+      "workLane": "manual"
+    },
+    {
+      "id": "workspace-demo-002",
+      "title": "Compare two onboarding flows",
+      "source": "Demo backlog",
+      "status": "understood",
+      "riskLevel": "low",
+      "summary": "A sample research task that can be reviewed without reading external files.",
+      "taskId": "task-demo-005",
+      "priority": "Later",
+      "workLane": "manual"
+    }
+  ],
+  "approvals": [
+    {
+      "id": "approval-demo-001",
+      "title": "Approve checklist review plan",
+      "source": "Demo",
+      "sourceAbility": "Manual",
+      "status": "plan_pending",
+      "riskLevel": "low",
+      "summary": "Demo approval waiting for a human click. It will only create a local queue item.",
+      "taskId": "task-demo-001",
+      "planId": "plan-demo-001",
+      "note": "No real agent will run after approval."
+    }
+  ],
+  "receipts": [
+    {
+      "id": "receipt-demo-001",
+      "taskId": "task-demo-003",
+      "title": "Demo ledger check completed",
+      "source": "Demo",
+      "type": "receipt",
+      "status": "done",
+      "createdAt": "2026-01-15T09:12:00.000Z",
+      "summary": "The sample ledger view showed one log, one draft, and one receipt.",
+      "whatChanged": [
+        "Confirmed the demo sidebar can show work records.",
+        "Recorded a sample validation result."
+      ],
+      "changedFiles": [
+        "examples/sample-data/logs/sample-log-001.md",
+        "examples/sample-data/receipts/sample-receipt-001.md"
+      ],
+      "validationSummary": "Manual demo review passed.",
+      "nextAction": "Use the command bar to create another demo task."
+    }
+  ],
+  "plans": [
+    {
+      "id": "plan-demo-001",
+      "taskId": "task-demo-001",
+      "sourceAbility": "Manual",
+      "userRequest": "Review launch checklist",
+      "understanding": "The checklist should be reviewed before any follow-up work is queued.",
+      "objective": "Create a clear, reviewable checklist result.",
+      "scope": "Sample checklist content only.",
+      "outOfScope": "No production deploy, no external calls, no private file access.",
+      "steps": [
+        "Open the sample draft",
+        "Review checklist sections",
+        "Approve or postpone the queue item",
+        "Record the result"
+      ],
+      "targetFiles": [
+        "examples/sample-data/drafts/sample-draft-001.md"
+      ],
+      "requiredTools": [
+        "Manual review"
+      ],
+      "risks": [
+        "Demo data may not match a real team process."
+      ],
+      "confirmationQuestions": [
+        "Should this demo checklist enter the local queue?"
+      ],
+      "expectedDeliverables": [
+        "A short receipt summary"
+      ],
+      "rollbackPlan": "Remove the demo task from local runtime state.",
+      "riskLevel": "low",
+      "createdAt": "2026-01-15T09:00:00.000Z"
+    },
+    {
+      "id": "plan-demo-002",
+      "taskId": "task-demo-002",
+      "sourceAbility": "GPT Link Demo",
+      "userRequest": "Summarize demo meeting notes",
+      "understanding": "The user wants a concise summary from fictional meeting notes.",
+      "objective": "Produce a receipt-style summary from sample notes.",
+      "scope": "Fictional notes only.",
+      "outOfScope": "No external AI request is sent automatically.",
+      "steps": [
+        "Read sample notes",
+        "Draft summary",
+        "Copy prompt if needed",
+        "Record receipt"
+      ],
+      "targetFiles": [],
+      "requiredTools": [
+        "Manual review",
+        "Optional external chat window"
+      ],
+      "risks": [
+        "The chat shortcut opens a browser tab only."
+      ],
+      "confirmationQuestions": [
+        "Do you want to copy a prompt into your own chat tool?"
+      ],
+      "expectedDeliverables": [
+        "A concise meeting summary"
+      ],
+      "rollbackPlan": "Discard the generated demo summary.",
+      "riskLevel": "low",
+      "createdAt": "2026-01-15T09:04:00.000Z"
+    }
+  ],
+  "executionLogs": [
+    {
+      "id": "log-demo-001",
+      "taskId": "task-demo-003",
+      "ability": "Demo",
+      "stepName": "Ledger review",
+      "action": "Opened sample work records.",
+      "status": "done",
+      "startedAt": "2026-01-15T09:10:00.000Z",
+      "endedAt": "2026-01-15T09:12:00.000Z",
+      "summary": "Sample records were visible and linked from the demo state.",
+      "filesTouched": [
+        "examples/sample-data/logs/sample-log-001.md"
+      ]
+    }
+  ],
+  "validations": [
+    {
+      "id": "validation-demo-001",
+      "taskId": "task-demo-003",
+      "validationType": "manual_demo",
+      "result": "passed",
+      "summary": "The demo state can render records without private data.",
+      "evidence": [
+        "examples/sample-data/receipts/sample-receipt-001.md"
+      ],
+      "screenshots": [],
+      "failedItems": [],
+      "nextSuggestion": "Create a new task from the command bar."
+    }
+  ],
+  "executionQueue": [
+    {
+      "id": "queue-demo-001",
+      "taskId": "task-demo-001",
+      "planId": "plan-demo-001",
+      "approvalId": "approval-demo-001",
+      "title": "Review launch checklist",
+      "targetAbility": "Demo",
+      "cardType": "codex_execution",
+      "status": "queued",
+      "executionMode": "manual_demo",
+      "riskLevel": "low",
+      "createdAt": "2026-01-15T09:20:00.000Z",
+      "updatedAt": "2026-01-15T09:20:00.000Z",
+      "cardPath": "examples/sample-data/task-cards/sample-task-card-001.md",
+      "ledgerCardPath": "data/demo-task-card.md",
+      "summary": "Approved demo queue item. It is waiting for manual review only."
+    }
+  ],
+  "recentAccess": [
+    {
+      "id": "recent-demo-001",
+      "title": "Sample draft preview",
+      "source": "Demo file search",
+      "type": "file",
+      "status": "done",
+      "createdAt": "2026-01-15T09:18:00.000Z",
+      "summary": "A safe sample markdown draft inside examples/sample-data.",
+      "path": "examples/sample-data/drafts/sample-draft-001.md"
+    }
+  ],
+  "workDrafts": [
+    {
+      "id": "draft-demo-001",
+      "title": "Product brief draft",
+      "source": "Demo",
+      "status": "draft",
+      "riskLevel": "low",
+      "summary": "Fictional draft used to demonstrate the draft sidebar.",
+      "taskId": "task-demo-006",
+      "draftKind": "brief",
+      "draftContent": "Draft a short product brief for a fictional local-first planning tool.",
+      "priority": "Normal",
+      "sourceFile": "examples/sample-data/drafts/sample-draft-001.md",
+      "workLane": "manual"
+    }
+  ],
+  "workLogs": [
+    {
+      "id": "worklog-demo-001",
+      "title": "Demo review log",
+      "source": "Demo",
+      "status": "done",
+      "riskLevel": "low",
+      "summary": "Recorded the first pass through sample data and demo-only actions.",
+      "taskId": "task-demo-003",
+      "sourceFile": "examples/sample-data/logs/sample-log-001.md",
+      "workLane": "manual"
+    }
+  ]
+}
