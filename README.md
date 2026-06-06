@@ -1,16 +1,32 @@
 # Agent Command Center
 
-A local-first command center for supervising AI-assisted tasks, approvals, execution logs, receipts, and archived work records.
+A local-first command center for supervising AI-assisted tasks, approvals, execution logs, validations, receipts, and archived work records.
 
-Agent Command Center helps solo builders and small teams keep AI-assisted work reviewable. The core idea is simple: register work first, review the plan, approve it manually, record what happened, then keep a receipt.
+Agent Command Center is built around one workflow:
 
-This first public version is demo-only. It uses fictional sample data and does not call OpenClaw, QClaw, Codex, GPT, or any other external executor automatically.
+```text
+Task -> Plan -> Approval -> ExecutionLog -> Validation -> Receipt
+```
+
+AI coding agents can be powerful, but their work can become hard to supervise. This project makes agent work more transparent by requiring reviewable plans, explicit approvals, execution logs, validation notes, and receipts before work is treated as complete.
+
+The first public release is **demo-only by default**. It uses fictional sample data, requires no API key for the demo, and keeps **real execution disabled by default**. Codex, OpenClaw, QClaw, and GPT are represented as configurable placeholder integrations, not as automatically connected executors.
+
+![Home](./screenshots/home.png)
 
 ## Why It Exists
 
 AI agents can move quickly, but the surrounding workflow often becomes hard to audit: what was requested, what plan was approved, what changed, what evidence exists, and what should happen next.
 
 Agent Command Center is a local-first supervision layer for that workflow. It is not a chat shell and it is not a hosted automation platform. It is a reviewable local workbench for task intake, approval, queue tracking, validation notes, and receipts.
+
+The goal is to make agent-assisted work easier to inspect:
+
+- Every task should have a reviewable plan.
+- Risky actions should require approval.
+- Execution should leave a log.
+- Results should be validated.
+- Completed work should produce a receipt.
 
 ## Core Features
 
@@ -22,6 +38,42 @@ Agent Command Center is a local-first supervision layer for that workflow. It is
 - Receipt records for finished demo work.
 - Sample local ledger stored in `examples/sample-data/`.
 - Safe runtime demo state written to `data/demo-state.json`, ignored by Git.
+
+## Architecture Preview
+
+```text
+User Command
+  -> Task
+  -> Plan
+  -> Approval
+  -> ExecutionLog
+  -> Validation
+  -> Receipt
+  -> Local Ledger
+```
+
+The React front end reads state from the demo server in `server.mjs`. During Vite development it can also fall back to `public/data/`. The demo server reads fictional records from `examples/sample-data/` and writes local runtime state to ignored files under `data/`.
+
+## Safety First
+
+- No real agent execution by default.
+- No API key required for the demo.
+- Local file access should be configured with allowlists.
+- Demo data only: no private runtime logs, receipts, task cards, or uploads.
+- External integrations are configurable placeholders and remain off unless explicitly implemented and enabled.
+
+All real capabilities are off by default:
+
+```text
+ENABLE_REAL_EXECUTION=false
+ENABLE_OPENCLAW=false
+ENABLE_QCLAW=false
+ENABLE_CODEX=false
+ENABLE_FILE_UPLOAD=false
+ENABLE_DAILY_SCAN=false
+```
+
+Do not commit real runtime data, private logs, receipts, task cards, uploaded files, credentials, or local machine paths.
 
 ## Task Flow
 
@@ -95,23 +147,6 @@ The `data/` folder is ignored by Git.
 
 ![Command Bar](./screenshots/command-bar.png)
 
-## Security Boundary
-
-All real capabilities are off by default:
-
-```text
-ENABLE_REAL_EXECUTION=false
-ENABLE_OPENCLAW=false
-ENABLE_QCLAW=false
-ENABLE_CODEX=false
-ENABLE_FILE_UPLOAD=false
-ENABLE_DAILY_SCAN=false
-```
-
-The demo server only previews relative files inside `examples/sample-data/`. Future file access should stay behind explicit allowlists such as `COMMAND_CENTER_ALLOWED_ROOTS`.
-
-Do not commit real runtime data, private logs, receipts, task cards, uploaded files, credentials, or local machine paths.
-
 ## Integrations
 
 The repository includes configurable placeholders for:
@@ -154,6 +189,7 @@ agent-command-center/
 - `docs/task-flow.md`
 - `docs/security.md`
 - `docs/integrations.md`
+- `docs/good-first-issues.md`
 - `screenshots/README.md`
 
 ## Roadmap
@@ -163,6 +199,10 @@ agent-command-center/
 - Phase 3: optional agent integrations that remain off by default.
 
 See `ROADMAP.md` for more detail.
+
+## Release Notes
+
+See `RELEASE_NOTES.md`.
 
 ## License
 

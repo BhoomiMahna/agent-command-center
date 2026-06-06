@@ -1,18 +1,60 @@
 # Architecture
 
-Agent Command Center has two parts:
+Agent Command Center is a local-first demo application for supervising AI-assisted work. It is intentionally small in the first public release so the task model, safety defaults, and sample ledger are easy to inspect.
 
-- React front end in `src/`.
-- Local demo server in `server.mjs`.
+## Components
 
-The front end reads:
+```text
+React UI
+  -> demo API routes in server.mjs
+  -> examples/sample-data/
+  -> ignored runtime state in data/
+```
 
-- `/api/state`
-- `/api/capabilities`
-- `/api/local-actions`
+### Front End
 
-During Vite development, it can also fall back to `public/data/`.
+The React front end lives in `src/`. It renders:
 
-The demo server reads sample data from `examples/sample-data/` and writes runtime changes to `data/demo-state.json`.
+- home tasks;
+- side-panel records;
+- approvals;
+- execution queue items;
+- task details;
+- receipts and validation summaries.
 
-No real executor is connected in this phase.
+The UI reads these endpoints when the demo server is running:
+
+- `GET /api/state`
+- `GET /api/capabilities`
+- `GET /api/local-actions`
+
+During Vite development, the UI can fall back to static files under `public/data/`.
+
+### Demo Server
+
+`server.mjs` provides the local demo API and static serving after build. It reads fictional sample records from `examples/sample-data/` and writes runtime demo state to `data/demo-state.json`.
+
+The server does not call real Agent tools in this release.
+
+### Sample Data
+
+`examples/sample-data/` is the source of truth for public demo records. `public/data/` mirrors the core JSON files so the front end can run during Vite development even if the demo server is not active.
+
+## Data Flow
+
+```text
+User Command
+  -> Task
+  -> Plan
+  -> Approval
+  -> ExecutionLog
+  -> Validation
+  -> Receipt
+  -> Local Ledger
+```
+
+The public demo simulates this flow locally. It is meant to show the product shape, not to automate real work.
+
+## Safety Boundary
+
+Real execution is disabled by default. File access is limited to relative sample-data previews. Future integrations should be opt-in, environment-driven, protected by allowlists, and gated by manual approval.
