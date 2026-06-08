@@ -134,18 +134,46 @@ The `data/` folder is ignored by Git.
 ### Home
 
 ![Home](./screenshots/home.png)
+Shows the main dashboard, including:
+- Active tasks and priorities
+- Reminder and status panels
+- Progress and activity summaries
+- Quick actions for common workflows
 
 ### Sidebar
 
 ![Sidebar](./screenshots/sidebar.png)
+Shows the workspace sidebar, including:
+- Objectives and task categories
+- Drafts, logs, and approvals
+- Pinned items displayed on the home screen
+- Quick access to work records
 
 ### Task Detail
 
 ![Task Detail](./screenshots/task-detail.png)
+Shows the detailed task view, including:
+- Task information and status
+- Workflow actions and approvals
+- Execution logs and validation results
+- Receipts and related records
 
 ### Command Bar
 
 ![Command Bar](./screenshots/command-bar.png)
+Shows the command bar, including:
+- Task creation
+- Search and research actions
+- File upload options
+- GPT and workflow shortcuts
+
+## Replacing Screenshots Safely
+
+- Use fictional or demo data only.
+- Do not include API keys, tokens, passwords, or credentials.
+- Do not include personal or customer information.
+- Keep filenames unchanged unless README references are updated.
+- Verify screenshots display correctly after replacement.
 
 ## Integrations
 
